@@ -6,6 +6,12 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Links curtos da 2!H (grupo2h.com.br/<apelido>): o que nao for pagina nem arquivo
+# vai para o encurtador do CRM, que conta o clique e redireciona. Apelido inexistente volta para a 404.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9-]{1,48})/?$ https://oincycmyjcgsyfmdyfud.supabase.co/functions/v1/rt-link?s=$1&o=site [R=302,L,QSA]
+
 # Arquivo de controle do envio automático (hostinger.yml)
 <Files ".ftp-deploy-sync-state.json">
   Require all denied
